@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:shop_lap_top/home/favorites_page.dart';
 import 'package:shop_lap_top/home/home_page.dart';
+import 'package:shop_lap_top/home/order_history_page.dart';
 import 'package:shop_lap_top/login/login_page.dart';
 import 'package:shop_lap_top/login/profile_screen.dart';
 import 'package:shop_lap_top/setting/setting.dart';
@@ -241,10 +243,7 @@ class MyDrawer extends StatelessWidget {
           const UserAccountsDrawerHeader(
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                colors: [
-                  Color(0xFFFF611D),
-                  Color(0xFF982121),
-                ],
+                colors: [Color(0xFFFF611D), Color(0xFF982121)],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -284,6 +283,44 @@ class MyDrawer extends StatelessWidget {
           ),
 
           ListTile(
+            leading: const Icon(
+              Icons.history_toggle_off,
+              color: Color(0xFFFF611D),
+            ),
+            title: const Text("Lịch sử đơn hàng"),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => OrderHistoryPage()),
+              );
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.favorite, color: Color(0xFFFF611D)),
+            title: const Text("Yêu Thích"),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => FavoritesPage()),
+              );
+            },
+          ),
+
+          ListTile(
+            leading: const Icon(Icons.info, color: Color(0xFFFF611D)),
+            title: const Text("Giới thiệu"),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const AboutPage(accessToken: ''),
+                ),
+              );
+            },
+          ),
+
+          ListTile(
             leading: const Icon(Icons.settings, color: Color(0xFFFF611D)),
             title: const Text("Cài đặt"),
             onTap: () {
@@ -293,12 +330,6 @@ class MyDrawer extends StatelessWidget {
                 MaterialPageRoute(builder: (context) => const SettingsPage()),
               );
             },
-          ),
-
-          ListTile(
-            leading: const Icon(Icons.info, color: Color(0xFFFF611D)),
-            title: const Text("Giới thiệu"),
-            onTap: () {},
           ),
 
           const Divider(),

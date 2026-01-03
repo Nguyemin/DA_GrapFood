@@ -1,7 +1,10 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:shop_lap_top/home/about_page.dart';
+import 'package:shop_lap_top/home/favorites_page.dart';
 import 'package:shop_lap_top/home/home_page.dart';
+import 'package:shop_lap_top/home/order_history_page.dart';
 import 'package:shop_lap_top/login/login_page.dart';
 import 'package:shop_lap_top/setting/setting.dart';
 
@@ -52,8 +55,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
     } catch (e) {
       setState(() => _isLoading = false);
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('Lỗi kết nối: $e')));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Lỗi kết nối: $e')));
       }
     }
   }
@@ -70,10 +74,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         flexibleSpace: Container(
           decoration: const BoxDecoration(
             gradient: LinearGradient(
-              colors: [
-                Color(0xFFFF611D),
-                Color(0xFF982121),
-              ],
+              colors: [Color(0xFFFF611D), Color(0xFF982121)],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -89,96 +90,93 @@ class _ProfileScreenState extends State<ProfileScreen> {
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : userData == null
-              ? const Center(child: Text("Không tải được thông tin user"))
-              : ListView(
-                  padding: const EdgeInsets.only(bottom: 20),
-                  children: [
-                    // ✅ Header gradient
-                    UserAccountsDrawerHeader(
-                      decoration: const BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [
-                            Color(0xFFFF611D),
-                            Color(0xFF982121),
-                          ],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
-                      ),
-                      currentAccountPicture: CircleAvatar(
-                        radius: 40,
-                        backgroundColor: Colors.white,
-                        child: CircleAvatar(
-                          radius: 36,
-                          backgroundImage: NetworkImage(userData!['image']),
-                        ),
-                      ),
-                      accountName: Text(
-                        "${userData!['firstName']} ${userData!['lastName']}",
-                        style: const TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      accountEmail: Text(
-                        userData!['email'],
-                        style: const TextStyle(fontSize: 14),
-                      ),
+          ? const Center(child: Text("Không tải được thông tin user"))
+          : ListView(
+              padding: const EdgeInsets.only(bottom: 20),
+              children: [
+                // ✅ Header gradient
+                UserAccountsDrawerHeader(
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [Color(0xFFFF611D), Color(0xFF982121)],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
                     ),
-
-                    // ✅ Các mục thông tin
-                    _buildProfileItem(
-                      icon: Icons.person_outline,
-                      title: "Tên đăng nhập",
-                      value: userData!['username'],
+                  ),
+                  currentAccountPicture: CircleAvatar(
+                    radius: 40,
+                    backgroundColor: Colors.white,
+                    child: CircleAvatar(
+                      radius: 36,
+                      backgroundImage: NetworkImage(userData!['image']),
                     ),
-
-                    _buildProfileItem(
-                      icon: Icons.phone,
-                      title: "Số điện thoại",
-                      value: userData!['phone'] ?? 'Chưa cập nhật',
+                  ),
+                  accountName: Text(
+                    "${userData!['firstName']} ${userData!['lastName']}",
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
                     ),
-
-                    _buildProfileItem(
-                      icon: Icons.transgender,
-                      title: "Giới tính",
-                      value: userData!['gender'],
-                    ),
-
-                    _buildProfileItem(
-                      icon: Icons.cake,
-                      title: "Ngày sinh",
-                      value: userData!['birthDate'],
-                    ),
-
-                    const SizedBox(height: 10),
-
-                    // ✅ Nút đăng xuất
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: Card(
-                        elevation: 3,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        child: ListTile(
-                          leading: const Icon(
-                            Icons.logout,
-                            color: Colors.redAccent,
-                          ),
-                          title: const Text(
-                            "Đăng Xuất",
-                            style: TextStyle(
-                              fontWeight: FontWeight.w600,
-                              color: Colors.redAccent,
-                            ),
-                          ),
-                          onTap: () {},
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
+                  accountEmail: Text(
+                    userData!['email'],
+                    style: const TextStyle(fontSize: 14),
+                  ),
                 ),
+
+                // ✅ Các mục thông tin
+                _buildProfileItem(
+                  icon: Icons.person_outline,
+                  title: "Tên đăng nhập",
+                  value: userData!['username'],
+                ),
+
+                _buildProfileItem(
+                  icon: Icons.phone,
+                  title: "Số điện thoại",
+                  value: userData!['phone'] ?? 'Chưa cập nhật',
+                ),
+
+                _buildProfileItem(
+                  icon: Icons.transgender,
+                  title: "Giới tính",
+                  value: userData!['gender'],
+                ),
+
+                _buildProfileItem(
+                  icon: Icons.cake,
+                  title: "Ngày sinh",
+                  value: userData!['birthDate'],
+                ),
+
+                const SizedBox(height: 10),
+
+                // ✅ Nút đăng xuất
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Card(
+                    elevation: 3,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: ListTile(
+                      leading: const Icon(
+                        Icons.logout,
+                        color: Colors.redAccent,
+                      ),
+                      title: const Text(
+                        "Đăng Xuất",
+                        style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          color: Colors.redAccent,
+                        ),
+                      ),
+                      onTap: () {},
+                    ),
+                  ),
+                ),
+              ],
+            ),
     );
   }
 
@@ -226,10 +224,7 @@ class MyDrawer extends StatelessWidget {
           const UserAccountsDrawerHeader(
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                colors: [
-                  Color(0xFFFF611D),
-                  Color(0xFF982121),
-                ],
+                colors: [Color(0xFFFF611D), Color(0xFF982121)],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -269,6 +264,44 @@ class MyDrawer extends StatelessWidget {
           ),
 
           ListTile(
+            leading: const Icon(
+              Icons.history_toggle_off,
+              color: Color(0xFFFF611D),
+            ),
+            title: const Text("Lịch sử đơn hàng"),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => OrderHistoryPage()),
+              );
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.favorite, color: Color(0xFFFF611D)),
+            title: const Text("Yêu Thích"),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => FavoritesPage()),
+              );
+            },
+          ),
+
+          ListTile(
+            leading: const Icon(Icons.info, color: Color(0xFFFF611D)),
+            title: const Text("Giới thiệu"),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const AboutPage(accessToken: ''),
+                ),
+              );
+            },
+          ),
+
+          ListTile(
             leading: const Icon(Icons.settings, color: Color(0xFFFF611D)),
             title: const Text("Cài đặt"),
             onTap: () {
@@ -278,12 +311,6 @@ class MyDrawer extends StatelessWidget {
                 MaterialPageRoute(builder: (context) => const SettingsPage()),
               );
             },
-          ),
-
-          ListTile(
-            leading: const Icon(Icons.info, color: Color(0xFFFF611D)),
-            title: const Text("Giới thiệu"),
-            onTap: () {},
           ),
 
           const Divider(),
